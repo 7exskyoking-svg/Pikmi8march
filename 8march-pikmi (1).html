@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>С 8 Марта! 🌸 Brawl Stars x Pikmi</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#FF6EB4;--hot:#FF1493;--lpink:#FFB3D9;--pale:#FFF0F7;--purple:#C97FE8;--lav:#E8B3FF;--gold:#FFD700;--deep:#8B1A5C;}
+*{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+body{font-family:'Nunito',sans-serif;background:var(--pale);overflow-x:hidden;cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Ctext y='28' font-size='28'%3E🌸%3C/text%3E%3C/svg%3E") 16 16,auto;}
+.bg{position:fixed;inset:0;z-index:0;background:linear-gradient(135deg,#FFE4F0 0%,#FFC2E0 30%,#FFAAD6 60%,#E8B3FF 100%);animation:bgPulse 6s ease-in-out infinite alternate;}
+@keyframes bgPulse{from{filter:brightness(.95)}to{filter:brightness(1.05)}}
+.floaters{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden;}
+.floater{position:absolute;animation:floatUp linear infinite;opacity:0;}
+@keyframes floatUp{0%{transform:translateY(110vh) rotate(0deg);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateY(-10vh) rotate(360deg);opacity:0}}
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;backdrop-filter:blur(16px);background:rgba(255,240,247,.8);border-bottom:2px solid var(--lpink);display:flex;justify-content:center;gap:.9rem;padding:.55rem 1rem;flex-wrap:wrap;}
+.nav a{font-family:'Fredoka One',cursive;font-size:.9rem;color:var(--deep);text-decoration:none;padding:.28rem .85rem;border-radius:50px;transition:all .2s;}
+.nav a:hover{background:var(--hot);color:white;}
+.hero{position:relative;z-index:10;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:5rem 1rem 2rem;text-align:center;}
+.crown{background:linear-gradient(135deg,var(--gold),#FFA500);color:white;font-family:'Fredoka One',cursive;font-size:.93rem;padding:.4rem 1.4rem;border-radius:50px;letter-spacing:2px;text-transform:uppercase;box-shadow:0 4px 20px rgba(255,165,0,.4);margin-bottom:1.5rem;animation:bounce 2s ease-in-out infinite;}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+h1.title{font-family:'Fredoka One',cursive;font-size:clamp(3rem,12vw,8rem);line-height:1;color:var(--deep);text-shadow:4px 4px 0 var(--hot),8px 8px 0 rgba(255,20,147,.2);animation:titleDrop .8s cubic-bezier(.2,1.4,.4,1) both;}
+@keyframes titleDrop{from{transform:translateY(-60px) scale(.8);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
+.subtitle{font-family:'Fredoka One',cursive;font-size:clamp(1.2rem,4vw,2rem);color:var(--purple);margin:.5rem 0 2rem;animation:fadeSlide .8s .3s both;}
+@keyframes fadeSlide{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
+.pball-wrap{position:relative;width:200px;height:200px;margin:0 auto 2rem;animation:bob 3s ease-in-out infinite;}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-18px) rotate(2deg)}}
+.pball{width:200px;height:200px;border-radius:50%;background:linear-gradient(135deg,#FF9ED5 20%,#FF6EB4 60%,#FF1493 100%);box-shadow:inset -20px -20px 40px rgba(139,26,92,.3),inset 10px 10px 30px rgba(255,255,255,.5),0 20px 60px rgba(255,20,147,.4),0 0 0 6px white,0 0 0 10px var(--lpink);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+.pball::before{content:'';position:absolute;top:15%;left:20%;width:30%;height:20%;background:rgba(255,255,255,.5);border-radius:50%;filter:blur(6px);}
+.pface{font-size:5rem;z-index:1;}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;animation:fadeSlide .8s .6s both;}
+.btn{font-family:'Fredoka One',cursive;font-size:1.05rem;color:white;border:none;border-radius:50px;padding:.82rem 1.9rem;cursor:pointer;transition:transform .15s,box-shadow .15s;}
+.btn-main{background:linear-gradient(135deg,var(--hot),var(--purple));box-shadow:0 8px 30px rgba(255,20,147,.4),0 0 0 3px white;}
+.btn-sec{background:linear-gradient(135deg,var(--purple),#8B5CF6);box-shadow:0 8px 30px rgba(139,92,246,.4),0 0 0 3px white;}
+.btn:hover{transform:scale(1.07) translateY(-3px);}
+.sec{position:relative;z-index:10;padding:5rem 1rem 3rem;max-width:1200px;margin:0 auto;}
+.sec-title{font-family:'Fredoka One',cursive;font-size:clamp(1.8rem,5vw,2.8rem);color:var(--deep);text-align:center;margin-bottom:2.5rem;}
+.sec-title::after{content:'';display:block;width:80px;height:5px;background:linear-gradient(90deg,var(--hot),var(--purple));border-radius:3px;margin:.6rem auto 0;}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:1.3rem;}
+.bcard{background:white;border-radius:24px;overflow:hidden;box-shadow:0 8px 30px rgba(255,110,180,.15);border:3px solid var(--lpink);transition:transform .2s,box-shadow .2s;cursor:pointer;animation:cardPop .5s both;}
+.bcard:hover{transform:translateY(-10px) rotate(1deg);box-shadow:0 20px 50px rgba(255,20,147,.3);}
+@keyframes cardPop{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
+.bcard::before{content:'';display:block;height:5px;background:linear-gradient(90deg,var(--pink),var(--purple),var(--pink));background-size:200%;animation:shimmer 2s linear infinite;}
+@keyframes shimmer{to{background-position:200% 0}}
+.bimg{width:100%;height:148px;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.bimg img{width:80%;height:80%;object-fit:contain;transition:transform .3s;filter:drop-shadow(0 4px 10px rgba(255,20,147,.22));}
+.bcard:hover .bimg img{transform:scale(1.18) rotate(-3deg);}
+.binfo{padding:.85rem;text-align:center;}
+.bname{font-family:'Fredoka One',cursive;font-size:1.08rem;color:var(--deep);margin-bottom:.22rem;}
+.bdesc{font-size:.76rem;color:#C06090;line-height:1.4;}
+.brarity{display:inline-block;margin-top:.4rem;background:var(--pale);font-size:.69rem;font-weight:700;padding:.18rem .6rem;border-radius:20px;border:2px solid var(--lpink);}
+.quiz-sec{position:relative;z-index:10;padding:4rem 1rem;}
+.qwrap{max-width:700px;margin:0 auto;background:white;border-radius:32px;padding:2.4rem 2rem;box-shadow:0 20px 60px rgba(255,20,147,.2);border:3px solid var(--lpink);}
+.qwrap h2{font-family:'Fredoka One',cursive;font-size:1.95rem;color:var(--deep);text-align:center;margin-bottom:.4rem;}
+.qsub{text-align:center;color:#C06090;margin-bottom:1.7rem;font-size:.88rem;}
+.qprog{width:100%;height:10px;background:var(--pale);border-radius:10px;overflow:hidden;margin-bottom:1rem;}
+.qbar{height:100%;border-radius:10px;background:linear-gradient(90deg,var(--hot),var(--purple));transition:width .4s;}
+.qcount{text-align:center;color:var(--purple);font-weight:700;margin-bottom:.75rem;font-size:.86rem;}
+.qtext{font-family:'Fredoka One',cursive;font-size:1.28rem;color:var(--deep);text-align:center;margin-bottom:1.3rem;line-height:1.4;}
+.qopts{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;}
+.qopt{background:var(--pale);border:2px solid var(--lpink);border-radius:16px;padding:.83rem;cursor:pointer;font-family:'Nunito',sans-serif;font-size:.87rem;font-weight:700;color:var(--deep);transition:all .2s;text-align:center;line-height:1.3;}
+.qopt:hover{background:linear-gradient(135deg,#FFE4F0,#E8B3FF);border-color:var(--pink);transform:scale(1.04);}
+.qopt.sel{background:linear-gradient(135deg,var(--pink),var(--purple));color:white;border-color:transparent;}
+.rbox{display:none;text-align:center;animation:fadeSlide .6s both;}
+.rbox.show{display:block;}
+.rimg{width:185px;height:185px;object-fit:contain;margin:0 auto 1rem;display:block;filter:drop-shadow(0 8px 20px rgba(255,20,147,.4));animation:bob 3s ease-in-out infinite;}
+.rname{font-family:'Fredoka One',cursive;font-size:2.1rem;color:var(--deep);margin-bottom:.5rem;}
+.rdesc{color:#C06090;font-size:.9rem;line-height:1.7;margin-bottom:1.3rem;}
+.rbadge{display:inline-block;background:linear-gradient(135deg,var(--hot),var(--purple));color:white;padding:.5rem 1.4rem;border-radius:50px;font-family:'Fredoka One',cursive;font-size:1rem;box-shadow:0 6px 20px rgba(255,20,147,.3);}
+.rbtn{margin-top:1rem;display:block;width:fit-content;margin-left:auto;margin-right:auto;font-family:'Fredoka One',cursive;font-size:.98rem;color:var(--deep);background:var(--pale);border:2px solid var(--lpink);border-radius:50px;padding:.5rem 1.5rem;cursor:pointer;transition:all .2s;}
+.rbtn:hover{background:var(--lpink);}
+.prow{display:flex;justify-content:center;flex-wrap:wrap;gap:2rem;padding:1rem;}
+.pitem{display:flex;flex-direction:column;align-items:center;gap:.5rem;animation:bob 3s ease-in-out infinite;}
+.pmini{width:90px;height:90px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2.8rem;box-shadow:0 6px 20px rgba(255,20,147,.3),0 0 0 4px white;cursor:pointer;transition:transform .2s;position:relative;overflow:hidden;}
+.pmini::before{content:'';position:absolute;top:10%;left:20%;width:25%;height:15%;background:rgba(255,255,255,.6);border-radius:50%;}
+.pmini:hover{transform:scale(1.18) rotate(12deg);}
+.pname{font-family:'Fredoka One',cursive;font-size:.85rem;color:var(--deep);}
+.horo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.15rem;}
+.hcard{background:white;border-radius:20px;padding:1.25rem;box-shadow:0 6px 24px rgba(255,110,180,.13);border:2px solid var(--lpink);transition:transform .2s;}
+.hcard:hover{transform:translateY(-5px);}
+.hcard-top{display:flex;align-items:center;gap:.7rem;margin-bottom:.65rem;}
+.hcard-sign{font-size:2.1rem;}
+.hcard-name{font-family:'Fredoka One',cursive;font-size:1.05rem;color:var(--deep);}
+.hcard-text{font-size:.8rem;color:#C06090;line-height:1.5;}
+.hcard-brawler{display:flex;align-items:center;gap:.5rem;margin-top:.65rem;background:var(--pale);border-radius:12px;padding:.38rem .65rem;}
+.hcard-brawler img{width:34px;height:34px;object-fit:contain;}
+.hcard-brawler span{font-size:.76rem;font-weight:700;color:var(--deep);}
+.facts-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:1.15rem;}
+.fact-card{background:white;border-radius:20px;padding:1.4rem;box-shadow:0 6px 24px rgba(255,110,180,.13);border:2px solid var(--lpink);display:flex;gap:.95rem;align-items:flex-start;transition:transform .2s;}
+.fact-card:hover{transform:translateY(-4px);}
+.fact-icon{font-size:2rem;flex-shrink:0;}
+.fact-text{font-size:.86rem;color:#8B1A5C;line-height:1.6;font-weight:600;}
+.wish{position:relative;z-index:10;margin:2rem auto 4rem;max-width:900px;background:linear-gradient(135deg,var(--hot),var(--purple));border-radius:30px;padding:3rem 2rem;text-align:center;box-shadow:0 20px 60px rgba(255,20,147,.3);overflow:hidden;}
+.wish-text{font-family:'Fredoka One',cursive;font-size:clamp(1.4rem,4vw,2.2rem);color:white;line-height:1.55;position:relative;z-index:1;}
+.wish-emoji{font-size:3.5rem;display:block;margin-bottom:1rem;animation:bounce 1.5s ease-in-out infinite;}
+.ribbon{position:relative;z-index:10;text-align:center;padding:.6rem;font-size:1.7rem;letter-spacing:.35rem;}
+.cconfetti{position:fixed;inset:0;z-index:999;pointer-events:none;}
+.conf{position:absolute;animation:confFall linear forwards;opacity:0;}
+@keyframes confFall{0%{transform:translateY(-20px) rotate(0deg);opacity:1}100%{transform:translateY(100vh) rotate(720deg);opacity:0}}
+.htrail{position:fixed;pointer-events:none;z-index:9999;animation:trailFade .9s forwards;font-size:1.3rem;}
+@keyframes trailFade{from{transform:scale(1) translateY(0);opacity:1}to{transform:scale(0) translateY(-28px);opacity:0}}
+.glitter{position:fixed;pointer-events:none;z-index:9998;font-size:.9rem;animation:glitterPop .7s forwards;}
+@keyframes glitterPop{0%{transform:scale(0) rotate(0deg);opacity:1}100%{transform:scale(1.5) rotate(180deg);opacity:0}}
+footer{position:relative;z-index:10;text-align:center;padding:2rem;color:var(--deep);font-family:'Fredoka One',cursive;font-size:1rem;opacity:.8;}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .6s,transform .6s;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.scrolltop{position:fixed;bottom:2rem;right:2rem;z-index:200;background:linear-gradient(135deg,var(--hot),var(--purple));color:white;border:none;border-radius:50%;width:48px;height:48px;font-size:1.3rem;cursor:pointer;box-shadow:0 4px 20px rgba(255,20,147,.4);transition:transform .2s;display:none;align-items:center;justify-content:center;}
+.scrolltop:hover{transform:scale(1.1);}
+@media(max-width:500px){.qopts{grid-template-columns:1fr;}.bgrid{grid-template-columns:repeat(2,1fr);}.nav{gap:.4rem;}.nav a{font-size:.78rem;padding:.22rem .6rem;}}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="floaters" id="floaters"></div>
+<div class="cconfetti" id="confetti"></div>
+<button class="scrolltop" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">☝️</button>
+
+<nav class="nav">
+  <a href="#heroes">💖 Героини</a>
+  <a href="#quiz">🎯 Тест</a>
+  <a href="#pikmi">🎀 Пикми</a>
+  <a href="#horo">⭐ Гороскоп</a>
+  <a href="#facts">✨ Приколюшки</a>
+</nav>
+
+<section class="hero">
+  <div class="crown">✨ Специальный выпуск ✨</div>
+  <h1 class="title">С 8 Марта!</h1>
+  <p class="subtitle">Brawl Stars x Pikmi Edition 🌸</p>
+  <div class="pball-wrap">
+    <div class="pball"><span class="pface" id="pface">🌸</span></div>
+  </div>
+  <div class="hero-btns">
+    <button class="btn btn-main" onclick="document.getElementById('quiz').scrollIntoView({behavior:'smooth'})">🎯 Кто я из Brawl Stars?</button>
+    <button class="btn btn-sec" onclick="burst();changeFace()">🎁 Раскрыть пикми!</button>
+  </div>
+</section>
+
+<div class="ribbon reveal">🌸 🎀 💗 🌸 🎀 💗 🌸 🎀 💗 🌸 🎀 💗 🌸</div>
+
+<section class="sec reveal" id="heroes">
+  <h2 class="sec-title">💖 Brawl Stars Красотки</h2>
+  <div class="bgrid" id="bgrid"></div>
+</section>
+
+<div id="quiz" style="position:relative;z-index:10;padding:2rem 1rem 0;">
+  <div class="qwrap reveal">
+    <h2>🎯 Кто ты из Brawl Stars?</h2>
+    <p class="qsub">Ответь на 8 вопросов и узнай своего персонажа! 🌸</p>
+    <div id="qmain">
+      <div class="qprog"><div class="qbar" id="qbar" style="width:0%"></div></div>
+      <div class="qcount" id="qcount">Вопрос 1 из 8</div>
+      <div class="qtext" id="qtext"></div>
+      <div class="qopts" id="qopts"></div>
+    </div>
+    <div class="rbox" id="rbox">
+      <img id="rimg" class="rimg" src="" alt="">
+      <div class="rname" id="rname"></div>
+      <div class="rdesc" id="rdesc"></div>
+      <div class="rbadge" id="rbadge"></div>
+      <button class="rbtn" onclick="startQuiz()">🔄 Пройти снова</button>
+    </div>
+  </div>
+</div>
+
+<section class="sec reveal" id="pikmi">
+  <h2 class="sec-title">🎀 Пикми Коллекция</h2>
+  <div class="prow" id="prow"></div>
+</section>
+
+<div class="wish reveal" style="margin-left:1rem;margin-right:1rem;">
+  <span class="wish-emoji">💝</span>
+  <p class="wish-text">Поздравляем всех прекрасных девочек с 8 Марта! 🌸<br>Вы сильнее любого легендарного бравлера ⭐<br>Пусть каждый день приносит победы,<br>трофеи и пикми-сюрпризы! 🎁</p>
+</div>
+
+<section class="sec reveal" id="horo">
+  <h2 class="sec-title">⭐ Гороскоп Бравлера</h2>
+  <p style="text-align:center;color:#C06090;margin-bottom:2rem;font-size:.88rem;">Твой знак зодиака = твой бравлер-подруга! 🔮</p>
+  <div class="horo-grid" id="horoGrid"></div>
+</section>
+
+<section class="sec reveal" id="facts">
+  <h2 class="sec-title">✨ Приколюшки для Девочек</h2>
+  <div class="facts-grid" id="factsGrid"></div>
+</section>
+
+<div class="ribbon reveal">💜 🌷 💗 💜 🌷 💗 💜 🌷 💗 💜 🌷 💗 💜</div>
+<footer>Сделано с 💖 специально для вас • 8 Марта 🌸</footer>
+
+<script>
+// VERIFIED IDs from brawlify.com:
+// Shelly=16000000, Nita=16000008, Rosa=16000024
+// Penny=16000019, Jessie=16000007
+// Piper=16000015, Pam=16000016, Bibi=16000026
+// Bea=16000029, Emz=16000030, Nani=16000036
+// Colette=16000039, Belle=16000046, Lola=16000053
+// Bonnie=16000058, Mandy=16000065, Maisie=16000068, Pearl=16000072
+
+const CDN='https://cdn.brawlify.com/brawler-bs/regular/';
+
+const brawlers=[
+  {id:16000000,name:'Шелли',  ru:'Стартовая', color:'#F59E0B',desc:'Стартовая бравлерша! Мощный дробовик и заряженный супер 🔥'},
+  {id:16000008,name:'Нита',   ru:'Редкая',     color:'#A78BFA',desc:'Воительница с медвежьим духом. Призывает Большого Брата 🐻'},
+  {id:16000024,name:'Роза',   ru:'Редкая',     color:'#10B981',desc:'Ботаник-боец. Окружает себя колючим кустом-щитом 🌹'},
+  {id:16000019,name:'Пенни',  ru:'Суперредкая',color:'#F59E0B',desc:'Пиратка с мортирой. Строит турель прямо в бою 🏴‍☠️'},
+  {id:16000007,name:'Джесси', ru:'Суперредкая',color:'#FB923C',desc:'Юная изобретательница. Прыгающий шар всё сделает! ⚡'},
+  {id:16000015,name:'Пайпер', ru:'Эпическая',  color:'#EC4899',desc:'Элегантная снайпер с зонтиком. Точная и стильная ☂️'},
+  {id:16000016,name:'Пэм',    ru:'Эпическая',  color:'#F472B6',desc:'Заботливая мамочка-механик. Лечит команду турелью 💛'},
+  {id:16000026,name:'Биби',   ru:'Эпическая',  color:'#F43F5E',desc:'Качает биту и жуёт жвачку. Отталкивает врагов 🏏'},
+  {id:16000029,name:'Беа',    ru:'Эпическая',  color:'#FBBF24',desc:'Пчеловод-энтузиастка. После попадания — усиленный выстрел 🐝'},
+  {id:16000030,name:'Эмз',    ru:'Эпическая',  color:'#DB2777',desc:'Блогерша-инфлюенсер. Атакует облаком из волос 💅'},
+  {id:16000036,name:'Нани',   ru:'Эпическая',  color:'#818CF8',desc:'Загадочный робот с суперснарядом Пи-ти-чкой! 🤖'},
+  {id:16000039,name:'Колетт', ru:'Эпическая',  color:'#E879F9',desc:'Считает HP врага и бьёт пропорционально 🖤'},
+  {id:16000046,name:'Белль',  ru:'Эпическая',  color:'#60A5FA',desc:'Снайпер с электрозарядом. Метит цели для команды ⚡'},
+  {id:16000053,name:'Лола',   ru:'Эпическая',  color:'#C084FC',desc:'Актриса-звезда! Создаёт зеркальное эго для атаки 🎭'},
+  {id:16000058,name:'Бонни',  ru:'Эпическая',  color:'#F9A8D4',desc:'Пушечная девочка! Превращается в пушку для супера 🍬'},
+  {id:16000065,name:'Мэнди',  ru:'Эпическая',  color:'#FDA4AF',desc:'Снайпер с леденцами. Чем дольше целится — тем мощнее 🍭'},
+  {id:16000068,name:'Мэйси',  ru:'Эпическая',  color:'#6EE7B7',desc:'Девочка с ракетницей! Очередь ракет за раз 🚀'},
+  {id:16000072,name:'Пёрл',   ru:'Эпическая',  color:'#FCA5A5',desc:'Геймерша в броне. Нагревается и становится сильнее 🔥'},
+];
+
+const pikmis=[
+  {e:'🐱',n:'Кити',  c:'linear-gradient(135deg,#FFB3D9,#FF6EB4)'},
+  {e:'🦄',n:'Юни',   c:'linear-gradient(135deg,#E8B3FF,#C97FE8)'},
+  {e:'🐰',n:'Бани',  c:'linear-gradient(135deg,#FFD4E8,#FF9ED5)'},
+  {e:'🦊',n:'Фокси', c:'linear-gradient(135deg,#FFD700,#FFA500)'},
+  {e:'🐼',n:'Панди', c:'linear-gradient(135deg,#C8E6C9,#81C784)'},
+  {e:'🦋',n:'Флатти',c:'linear-gradient(135deg,#F8BBD0,#F48FB1)'},
+  {e:'🐶',n:'Пуппи', c:'linear-gradient(135deg,#FFECB3,#FFD54F)'},
+];
+
+const horo=[
+  {sign:'♈',name:'Овен',    text:'Сегодня ты непобедима как Биби! Атакуй смело и никого не бойся 💪',bid:16000026,bname:'Биби'},
+  {sign:'♉',name:'Телец',   text:'Твоя стабильность — сила. Ты надёжная как Пэм для своей команды 💛',bid:16000016,bname:'Пэм'},
+  {sign:'♊',name:'Близнецы',text:'Двойная энергия! Как Лола — ты всегда в двух местах сразу 🎭',bid:16000053,bname:'Лола'},
+  {sign:'♋',name:'Рак',     text:'Ты защищаешь близких как Нита защищает Брата. Тёплая душа 🐻',bid:16000008,bname:'Нита'},
+  {sign:'♌',name:'Лев',     text:'Королева сцены! Твоя харизма зашкаливает, прямо как у Эмз 👑',bid:16000030,bname:'Эмз'},
+  {sign:'♍',name:'Дева',    text:'Точность и умение — твои козыри. Перфекционистка как Белль ⚡',bid:16000046,bname:'Белль'},
+  {sign:'♎',name:'Весы',    text:'Гармония и стиль во всём. Как Пайпер — ты всегда в ударе ☂️',bid:16000015,bname:'Пайпер'},
+  {sign:'♏',name:'Скорпион',text:'Загадочная и непредсказуемая. Тайны хранишь как Нани 🤖',bid:16000036,bname:'Нани'},
+  {sign:'♐',name:'Стрелец', text:'Свободная и смелая! Как Мэнди — целишься высоко и попадаешь 🍭',bid:16000065,bname:'Мэнди'},
+  {sign:'♑',name:'Козерог', text:'Упорная и целеустремлённая. Нагреваешься и побеждаешь как Пёрл 🔥',bid:16000072,bname:'Пёрл'},
+  {sign:'♒',name:'Водолей', text:'Оригинальная и неповторимая. Придумываешь решения как Джесси ⚡',bid:16000007,bname:'Джесси'},
+  {sign:'♓',name:'Рыбы',    text:'Нежная и добрая с сюрпризом! Как Бонни — сладкая, но с пушкой 🍬',bid:16000058,bname:'Бонни'},
+];
+
+const facts=[
+  {icon:'💅',text:'Если бы у Эмз был блог, у неё было бы больше подписчиков, чем во всём Brawlton вместе взятом!'},
+  {icon:'🍭',text:'Мэнди делает леденцы по секретному рецепту. Враги думают это подарок... а потом получают снайперский выстрел 😇'},
+  {icon:'🐝',text:'Беа изучила 847 видов пчёл. Её команда слушает эти рассказы уже 3 года, но не смеет остановить 🤓'},
+  {icon:'🎭',text:'Лола каждое утро репетирует монолог перед зеркалом. Зеркало устало, но не признаётся 🪞'},
+  {icon:'🌹',text:'Роза разговаривает со своими растениями. Растения отвечают — победой в бою! 🌱'},
+  {icon:'💗',text:'Пэм готовит лучший яблочный пирог в Brawlton. Даже враги после боя просят рецепт 🥧'},
+  {icon:'🏴‍☠️',text:'Пенни говорит, что её пушка — "антикварная коллекция". Очень взрывная коллекция 💣'},
+  {icon:'🎀',text:'Колетт собирает плюшевых медведей. Их 47 штук. Все названы в честь побеждённых врагов 🐻'},
+  {icon:'☂️',text:'Пайпер утверждает, что её зонтик — для защиты от дождя. Но дождей в Brawlton отродясь не было 🤭'},
+  {icon:'🚀',text:'Мэйси засекает время каждого выстрела. Личный рекорд — 0.3 секунды. Враги не успевают моргнуть 😤'},
+  {icon:'🌸',text:'На 8 марта все бравлерши получили цветы. Биби сразу проверила, можно ли ими бить. Оказалось — можно ✨'},
+  {icon:'💖',text:'Доказано учёными Brawlton: девочки-бравлерши побеждают на 100% чаще, когда слушают любимую музыку 🎵'},
+];
+
+const questions=[
+  {q:'🌸 Как ты проводишь свой вечер?',opts:[
+    {t:'Смотрю тикток и делюсь мемами 📱',s:{Эмз:2,Колетт:1}},
+    {t:'Изучаю что-нибудь новое 📚',s:{Беа:2,Джесси:1}},
+    {t:'Тренируюсь или гуляю 🏃',s:{Биби:2,Нита:1}},
+    {t:'Смотрю сериал или читаю 🎬',s:{Пайпер:2,Лола:1}},
+  ]},
+  {q:'💗 Твой любимый стиль одежды?',opts:[
+    {t:'Модный и трендовый 💅',s:{Эмз:2,Колетт:1}},
+    {t:'Удобный и практичный 👟',s:{Беа:2,Пэм:1}},
+    {t:'Яркий и запоминающийся 🌈',s:{Биби:2,Лола:1}},
+    {t:'Романтичный и воздушный 🌸',s:{Пайпер:2,Бонни:1}},
+  ]},
+  {q:'🎯 Как ты действуешь в сложной ситуации?',opts:[
+    {t:'Атакую в лоб и разбираюсь 💥',s:{Биби:2,Нита:1}},
+    {t:'Держусь подальше и думаю 🧠',s:{Пайпер:2,Белль:1}},
+    {t:'Поддерживаю команду 🤝',s:{Пэм:2,Роза:1}},
+    {t:'Нахожу нестандартное решение ✨',s:{Джесси:2,Нани:1}},
+  ]},
+  {q:'🌺 Твоё любимое занятие?',opts:[
+    {t:'Быть в центре внимания 🎤',s:{Эмз:2,Лола:1}},
+    {t:'Мастерить и изобретать 🔧',s:{Джесси:2,Пэм:1}},
+    {t:'Спорт и активный отдых 🏆',s:{Биби:2,Мэйси:1}},
+    {t:'Природа и животные 🌿',s:{Беа:2,Роза:1}},
+  ]},
+  {q:'💖 Как ты относишься к друзьям?',opts:[
+    {t:'Защищаю их любой ценой 🛡️',s:{Пэм:2,Нита:1}},
+    {t:'Веселю и подбадриваю 🎉',s:{Эмз:2,Бонни:1}},
+    {t:'Помогаю советом и тактикой 🧩',s:{Белль:2,Нани:1}},
+    {t:'Мы команда — побеждаем вместе ⚡',s:{Джесси:2,Беа:1}},
+  ]},
+  {q:'🎀 Твоя суперсила была бы:',opts:[
+    {t:'Читать мысли людей 🔮',s:{Колетт:2,Нани:1}},
+    {t:'Суперсила и неуязвимость 💪',s:{Биби:2,Нита:1}},
+    {t:'Управление растениями 🌿',s:{Роза:2,Беа:1}},
+    {t:'Молниеносная скорость ⚡',s:{Пайпер:2,Белль:1}},
+  ]},
+  {q:'🌸 Что говорят о тебе подруги?',opts:[
+    {t:'Самая весёлая и яркая 🎊',s:{Эмз:2,Лола:1}},
+    {t:'Самая умная и изобретательная 🔬',s:{Джесси:2,Беа:1}},
+    {t:'Самая заботливая и добрая 💝',s:{Пэм:2,Роза:1}},
+    {t:'Самая целеустремлённая 🏹',s:{Пайпер:2,Мэнди:1}},
+  ]},
+  {q:'💝 Любимый подарок на 8 марта?',opts:[
+    {t:'Крутые аксессуары и косметика 💄',s:{Эмз:2,Колетт:1}},
+    {t:'Что-то необычное и странное 🎁',s:{Нани:2,Джесси:1}},
+    {t:'Цветы и конфеты 🌹',s:{Пайпер:2,Бонни:1}},
+    {t:'Совместное приключение 🗺️',s:{Биби:2,Мэйси:1}},
+  ]},
+];
+
+const results={
+  'Эмз':   {desc:'Ты стильная, яркая и знаешь себе цену! Умеешь произвести впечатление и всегда в центре внимания. Твоя уверенность — главная сила 💅',badge:'📱 Королева контента',id:16000030},
+  'Пайпер':{desc:'Ты элегантная, романтичная и невероятно меткая! Видишь цель и достигаешь её с ювелирной точностью ☂️',badge:'☂️ Элегантный снайпер',id:16000015},
+  'Биби':  {desc:'Ты энергичная, смелая и прямолинейная! Не боишься преград и атакуешь жизнь в лоб. Твоя энергия заражает всех 🏏',badge:'🏏 Неудержимая сила',id:16000026},
+  'Пэм':   {desc:'Ты настоящая заботливая душа! Всегда поддержишь и вылечишь словом. Рядом с тобой всегда тепло и безопасно 💛',badge:'🔧 Мамочка-инженер',id:16000016},
+  'Джесси':{desc:'Ты настоящий гений! Любопытная, творческая и полна энергии. Любое препятствие — интересная задача 🔥',badge:'⚡ Юный гений',id:16000007},
+  'Беа':   {desc:'Ты восторженная и энергичная! Обожаешь узнавать новое и делиться открытиями. Твой оптимизм заряжает всех 🐝',badge:'🐝 Энтузиаст-пчеловод',id:16000029},
+  'Нита':  {desc:'Ты смелая и верная подруга! Всегда защищаешь близких и не боишься трудностей. Особая связь с природой 🐻',badge:'🐻 Воительница духа',id:16000008},
+  'Роза':  {desc:'Ты добрая, природная и невероятно сильная духом! Умеешь защищать важное и создаёшь уют вокруг 🌹',badge:'🌹 Хранительница природы',id:16000024},
+  'Колетт':{desc:'Ты проницательная и остроумная! Замечаешь всё, что другие пропускают. Твоя наблюдательность — секретное оружие 🖤',badge:'🎀 Острый взгляд',id:16000039},
+  'Нани':  {desc:'Ты загадочная и неожиданная! Никто не знает, что ты придумаешь дальше. Непредсказуемость — главная фишка 🤖',badge:'🤖 Загадочный механизм',id:16000036},
+  'Белль': {desc:'Ты умная, стратегическая и точная! Видишь ситуацию целиком и направляешь команду к победе ⚡',badge:'⚡ Мастер стратегии',id:16000046},
+  'Бонни': {desc:'Ты сладкая, но с характером! Внешне нежная, но умеешь удивить в нужный момент. Тебя всегда недооценивают 🍬',badge:'🍬 Сладкий сюрприз',id:16000058},
+  'Мэнди': {desc:'Ты целеустремлённая и терпеливая. Умеешь ждать нужного момента и действовать точно 🍭',badge:'🍭 Сладкий снайпер',id:16000065},
+  'Мэйси': {desc:'Ты активная, быстрая и полна адреналина! Обожаешь действие и первой летишь навстречу приключениям 🚀',badge:'🚀 Ракетная девочка',id:16000068},
+  'Лола':  {desc:'Ты харизматичная и талантливая! Обожаешь быть в центре внимания и создаёшь незабываемые моменты 🎭',badge:'🎭 Звезда арены',id:16000053},
+  'Пёрл':  {desc:'Ты страстная и упорная! Разогреваешься по ходу дела и становишься только сильнее. Никогда не сдаёшься 🔥',badge:'🔥 Горящий боец',id:16000072},
+  'Пенни': {desc:'Ты бесстрашная авантюристка с пиратским духом! Прокладываешь свой путь и строишь планы, которых никто не ждёт 🏴‍☠️',badge:'🏴‍☠️ Пиратка морей',id:16000019},
+};
+
+// RENDER BRAWLERS
+const bgrid=document.getElementById('bgrid');
+brawlers.forEach((b,i)=>{
+  const d=document.createElement('div');d.className='bcard';d.style.animationDelay=`${i*.07}s`;
+  d.innerHTML=`<div class="bimg" style="background:linear-gradient(135deg,#FFE4F0,${b.color}33)">
+    <img src="${CDN}${b.id}.png" alt="${b.name}" loading="lazy"
+      onerror="this.style.display='none';this.parentElement.innerHTML='<span style=\\'font-size:3rem\\'>🌸</span>'">
+  </div>
+  <div class="binfo">
+    <div class="bname">${b.name}</div>
+    <div class="bdesc">${b.desc}</div>
+    <span class="brarity" style="color:${b.color}">${b.ru}</span>
+  </div>`;
+  bgrid.appendChild(d);
+});
+
+// RENDER PIKMIS
+const prow=document.getElementById('prow');
+pikmis.forEach((p,i)=>{
+  prow.innerHTML+=`<div class="pitem" style="animation-delay:${i*.3}s">
+    <div class="pmini" style="background:${p.c}">${p.e}</div>
+    <span class="pname">${p.n}</span>
+  </div>`;
+});
+
+// RENDER HOROSCOPE
+const horoGrid=document.getElementById('horoGrid');
+horo.forEach(h=>{
+  horoGrid.innerHTML+=`<div class="hcard">
+    <div class="hcard-top"><span class="hcard-sign">${h.sign}</span><span class="hcard-name">${h.name}</span></div>
+    <p class="hcard-text">${h.text}</p>
+    <div class="hcard-brawler">
+      <img src="${CDN}${h.bid}.png" alt="${h.bname}" onerror="this.style.display='none'">
+      <span>Твой бравлер: ${h.bname}</span>
+    </div>
+  </div>`;
+});
+
+// RENDER FACTS
+const factsGrid=document.getElementById('factsGrid');
+facts.forEach(f=>{
+  factsGrid.innerHTML+=`<div class="fact-card">
+    <span class="fact-icon">${f.icon}</span>
+    <p class="fact-text">${f.text}</p>
+  </div>`;
+});
+
+// QUIZ
+let qi=0,sc={};
+function startQuiz(){
+  qi=0;sc={};Object.keys(results).forEach(k=>sc[k]=0);
+  document.getElementById('qmain').style.display='block';
+  document.getElementById('rbox').classList.remove('show');
+  showQ();
+}
+function showQ(){
+  const q=questions[qi];
+  document.getElementById('qbar').style.width=`${(qi/questions.length)*100}%`;
+  document.getElementById('qcount').textContent=`Вопрос ${qi+1} из ${questions.length}`;
+  document.getElementById('qtext').textContent=q.q;
+  const optsEl=document.getElementById('qopts');optsEl.innerHTML='';
+  q.opts.forEach(o=>{
+    const btn=document.createElement('button');btn.className='qopt';btn.textContent=o.t;
+    btn.onclick=()=>{
+      document.querySelectorAll('.qopt').forEach(b=>b.classList.remove('sel'));
+      btn.classList.add('sel');
+      setTimeout(()=>{
+        Object.entries(o.s).forEach(([k,v])=>sc[k]=(sc[k]||0)+v);
+        qi++;qi<questions.length?showQ():showResult();
+      },320);
+    };
+    optsEl.appendChild(btn);
+  });
+}
+function showResult(){
+  document.getElementById('qbar').style.width='100%';
+  const winner=Object.entries(sc).sort((a,b)=>b[1]-a[1])[0][0];
+  const r=results[winner]||Object.values(results)[0];
+  document.getElementById('rimg').src=`${CDN}${r.id}.png`;
+  document.getElementById('rname').textContent=`Ты — ${winner}!`;
+  document.getElementById('rdesc').textContent=r.desc;
+  document.getElementById('rbadge').textContent=r.badge;
+  document.getElementById('qmain').style.display='none';
+  document.getElementById('rbox').classList.add('show');
+  burst();
+}
+startQuiz();
+
+// PIKMI FACE
+const faces=['🌸','🐱','🦄','🐰','🦊','⭐','🦋','🌺','💖','🎀'];let fi=0;
+function changeFace(){fi=(fi+1)%faces.length;document.getElementById('pface').textContent=faces[fi];}
+
+// FLOATERS
+const floatEmojis=['🌸','💗','🌷','✨','💖','🎀','💕','🌺','⭐','🦋','💝','🎊'];
+const fEl=document.getElementById('floaters');
+for(let i=0;i<28;i++){
+  const f=document.createElement('div');f.className='floater';
+  f.textContent=floatEmojis[Math.floor(Math.random()*floatEmojis.length)];
+  f.style.left=Math.random()*100+'vw';
+  f.style.fontSize=(1+Math.random()*2)+'rem';
+  f.style.animationDuration=(8+Math.random()*14)+'s';
+  f.style.animationDelay=(Math.random()*14)+'s';
+  fEl.appendChild(f);
+}
+
+// CONFETTI
+const colors=['#FF6EB4','#FF1493','#C97FE8','#FFD700','#FFB3D9','#E8B3FF','#FF9ED5','#FFF'];
+function burst(){
+  const c=document.getElementById('confetti');
+  for(let i=0;i<100;i++){
+    const el=document.createElement('div');el.className='conf';
+    el.style.left=Math.random()*100+'vw';el.style.top='-20px';
+    el.style.background=colors[Math.floor(Math.random()*colors.length)];
+    el.style.borderRadius=Math.random()>.5?'50%':'3px';
+    el.style.width=(5+Math.random()*10)+'px';el.style.height=(5+Math.random()*10)+'px';
+    el.style.animationDuration=(2+Math.random()*3)+'s';el.style.animationDelay=Math.random()*1.2+'s';
+    c.appendChild(el);setTimeout(()=>el.remove(),5500);
+  }
+}
+
+// CURSOR TRAIL
+let lastT=0;
+document.addEventListener('mousemove',e=>{
+  const now=Date.now();if(now-lastT<120)return;lastT=now;
+  const h=document.createElement('div');h.className='htrail';
+  h.textContent=['💗','🌸','✨','💖','🎀','⭐'][Math.floor(Math.random()*6)];
+  h.style.left=e.clientX+'px';h.style.top=e.clientY+'px';
+  document.body.appendChild(h);setTimeout(()=>h.remove(),900);
+});
+
+// CLICK SPARKLE
+document.addEventListener('click',e=>{
+  for(let i=0;i<6;i++){
+    const g=document.createElement('div');g.className='glitter';
+    g.textContent=['✨','💫','⭐','🌟','💥'][Math.floor(Math.random()*5)];
+    const angle=Math.random()*360;const dist=30+Math.random()*40;
+    g.style.left=(e.clientX+Math.cos(angle*Math.PI/180)*dist)+'px';
+    g.style.top=(e.clientY+Math.sin(angle*Math.PI/180)*dist)+'px';
+    document.body.appendChild(g);setTimeout(()=>g.remove(),700);
+  }
+});
+
+// SCROLL
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});},{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+const stBtn=document.getElementById('scrollTop');
+window.addEventListener('scroll',()=>stBtn.style.display=window.scrollY>400?'flex':'none');
+</script>
+</body>
+</html>
